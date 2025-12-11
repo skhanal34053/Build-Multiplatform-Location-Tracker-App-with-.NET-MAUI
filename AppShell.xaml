@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="LocationTracker.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:LocationTracker"
+    Shell.FlyoutBehavior="Flyout">
+    <!-- Flyout header and controls (hamburger menu) -->
+    <Shell.FlyoutHeader>
+        <Grid Padding="12" BackgroundColor="#512BD4">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="LocationTracker" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+                <Label Text="Track location &amp; breadcrumbs" FontSize="12" TextColor="White"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+    <!-- Flyout: Action items (hooks implemented in AppShell.xaml.cs) -->
+    <MenuItem x:Name="StartTrackingMenuItem" Text="Start Tracking" Clicked="OnFlyoutStartTrackingClicked" />
+    <MenuItem x:Name="StopTrackingMenuItem" Text="Stop Tracking" Clicked="OnFlyoutStopTrackingClicked" />
+    <MenuItem x:Name="TestDatabaseMenuItem" Text="Test Database" Clicked="OnFlyoutTestDatabaseClicked" />
+    <MenuItem x:Name="ClearDatabaseMenuItem" Text="Clear Database" Clicked="OnFlyoutClearDatabaseClicked" />
+    <MenuItem x:Name="SimulateWalkMenuItem" Text="Simulate Walk (2 mi)" Clicked="OnFlyoutSimulateWalkClicked" />
+
+</Shell>
